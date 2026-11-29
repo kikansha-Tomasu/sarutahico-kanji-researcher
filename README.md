@@ -24,13 +24,13 @@ python tools/serve.py
 
 このリポジトリでは Pages を有効化済みで、公開 URL は `https://kikansha-tomasu.github.io/sarutahico-kanji-researcher/` です。fork などで有効化されていない場合は、上記の Settings 操作が必要です。
 
-GitHub Pages では開発サーバーの CSP・allowlist・MIME 指定は使えません。MIME は Pages 側の既定値（`.mjs` は `text/javascript`、`.wasm` は `application/wasm`）に依存します。Pages サイトは公開され、`backups/` / `tools/` / `AGENTS.md` を含むリポジトリ全体が配信対象です。秘密情報は置かないでください。旧バックアップと参考デモの HTML は `.html.txt` にリネームしており、Pages では実行可能な HTML として配信されません。API 連携モードは引き続き loopback のみを受け付けるため、Pages 版では API 不要モードでの利用を想定しています。再設定や fork では GitHub の設定操作が必要で、push だけでは公開されません。
+GitHub Pages では開発サーバーの HTTP ヘッダー版 CSP・allowlist・MIME 指定は使えませんが、`main.html` 内の `<meta http-equiv="Content-Security-Policy">` により Pages 上でも CSP を有効化しています（`frame-ancestors` のみ HTTP ヘッダー限定）。MIME は Pages 側の既定値（`.mjs` は `text/javascript`、`.wasm` は `application/wasm`）に依存します。Pages サイトは公開され、`backups/` / `tools/` / `AGENTS.md` を含むリポジトリ全体が配信対象です。秘密情報は置かないでください。旧バックアップと参考デモの HTML は `.html.txt` にリネームしており、Pages では実行可能な HTML として配信されません。API 連携モードは引き続き loopback のみを受け付けるため、Pages 版では API 不要モードでの利用を想定しています。再設定や fork では GitHub の設定操作が必要で、push だけでは公開されません。
 
 ## できること
 
 - 手書きキャンバス／画像ファイル（選択・ドラッグ＆ドロップ・Ctrl+V 貼り付け）からの漢字認識（Tesseract.js、`chi_sim`、Otsu 二値化＋インク領域クロップ正規化）
 - キャンバスのキーボード描画（矢印／Shift+矢印で移動、Space／Enterで描画、Homeで中央、Escで取り消し、Ctrl+Zで元に戻す）
-- 内蔵辞書（620 一意キー）による意味・ピンイン・例文の表示（未登録漢字も同梱 `pinyin-pro` でピンイン自動推定）
+- 内蔵辞書（620 一意キー、主要多音字の複数読み併記、主要繁体字→簡体字の自動フォールバック）による意味・ピンイン・例文の表示（未登録漢字も同梱 `pinyin-pro` でピンイン自動推定）
 - 手動入力による辞書検索（IME 変換対応、API 連携モード時は API 検索に連動）、最近の検索履歴（最大 8 件）、結果コピー
 - 解析のキャンセルと競合制御（モード切替・描画・画像選択で実行中解析を破棄）
 - Piper（ブラウザ内ニューラル TTS）による漢字・例文の音声再生
@@ -110,6 +110,6 @@ sarutahico_logo.png          ヘッダーロゴ
 - API 連携モードの URL は `127.0.0.1` / `localhost` / `::1` の http(s) のみ受け付けます。LAN 上の別ホストにある API は指定できません。ローカル API 側で `http://127.0.0.1:8123` からの CORS（`Access-Control-Allow-Origin` と `Content-Type` の許可）が必要です。
 - 初回のモデル読み込みには数秒〜十数秒かかります（同梱アセットがある場合はダウンロードは発生しません）。
 - 音声の自然さは聴取による主観評価が必要です。自動テストでは WAV の生成・再生状態・ピーク値と、上流 `piper1-gpl` の音素/ID 系列との一致までを検証しています。
-- `vendor/piper/.../zh_CN-chaowen-medium.onnx` は約 60 MB で、GitHub の推奨上限 50 MB を超えるため警告が表示されます。100 MB の硬制限内で push 済みですが、Git LFS 移行は外部ストレージ設定を伴うため未実施です。
+- `vendor/piper/.../zh_CN-chaowen-medium.onnx` は約 60 MB で、GitHub の推奨上限 50 MB を超えるため警告が表示されます。100 MB の硬制限内で push 済みです。なお GitHub Pages の branch-root 配信では Git LFS へ移行すると LFS ポインタファイル（テキスト）がそのまま配信されて音声モデルが壊れるため、Git LFS へ移行せず現状維持とするのが技術的に適切です。
 - `backups/` は過去状態のスナップショットです。旧ライセンス不明モデルや旧 phonemizer への参照を含みますが、実行時には読み込まれません（[backups/README.md](backups/README.md) 参照）。Pages では `.html.txt` として配信されるため、ブラウザでアプリとして実行することもできません。
 - 上流 RBNF は 19 桁以上で `NoRuleForNumberError`、17 桁の一部でも再帰上限に達するため、その範囲の一致は検証対象外です。アプリ側は `京`＝10^16 までを上流と照合済みで、それより大きい値は古典的な大数単位（`垓`＝10^20 〜 `极`＝10^48）で欠落なく読み上げますが、この拡張部分は上流 RBNF では検証できません。名前の付いた単位が無い 10^52 以上は桁読みへフォールバックします。

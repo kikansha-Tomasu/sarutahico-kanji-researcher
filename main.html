@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' http: https:; font-src 'self' data:; object-src 'none'; base-uri 'none'" />
   <title>SARUTAHICO - 漢字解析</title>
   <link rel="icon" type="image/png" href="sarutahico_logo.png" />
   <style>
@@ -562,7 +563,7 @@
       "菜":{"m":"野菜、料理","p":"cài","e":"蔬菜 / 野菜"},
       "草":{"m":"草、草木","p":"cǎo","e":"花草 / 花と草"},
       "茶":{"m":"茶","p":"chá","e":"喝茶 / お茶を飲む"},
-      "长":{"m":"長い、長","p":"cháng","e":"很长 / とても長い"},
+      "长":{"m":"長い、長、成長する","p":"cháng / zhǎng","e":"很长 / とても長い"},
       "车":{"m":"車","p":"chē","e":"汽车 / 自動車"},
       "吃":{"m":"食べる","p":"chī","e":"吃饭 / 食事をする"},
       "出":{"m":"出る、出す","p":"chū","e":"出去 / 外に出る"},
@@ -586,7 +587,7 @@
       "国":{"m":"国、国家","p":"guó","e":"中国 / 中国"},
       "过":{"m":"過、過程","p":"guò","e":"过程 / 過程"},
       "海":{"m":"海","p":"hǎi","e":"大海 / 大海"},
-      "好":{"m":"好、良い","p":"hǎo","e":"良好 / 良好"},
+      "好":{"m":"良い、好む","p":"hǎo / hào","e":"良好 / 良好"},
       "喝":{"m":"飲む","p":"hē","e":"喝水 / 水を飲む"},
       "和":{"m":"和、平和、と","p":"hé","e":"和平 / 平和"},
       "河":{"m":"川、河","p":"hé","e":"黄河 / 黄河"},
@@ -602,14 +603,14 @@
       "家":{"m":"家、家庭","p":"jiā","e":"回家 / 帰宅する"},
       "见":{"m":"見る、会う","p":"jiàn","e":"看见 / 見える"},
       "叫":{"m":"呼ぶ、言う","p":"jiào","e":"叫什么 / 何という"},
-      "教":{"m":"教える","p":"jiāo","e":"教书 / 教える"},
+      "教":{"m":"教える、教育","p":"jiāo / jiào","e":"教书 / 教える"},
       "九":{"m":"九、9","p":"jiǔ","e":"九月 / 9月"},
       "开":{"m":"開ける","p":"kāi","e":"开门 / ドアを開ける"},
       "看":{"m":"見る","p":"kàn","e":"看书 / 本を読む"},
       "口":{"m":"口","p":"kǒu","e":"人口 / 人口"},
       "来":{"m":"来る","p":"lái","e":"来吧 / 来てください"},
       "老":{"m":"老いた、年老いた","p":"lǎo","e":"老人 / 老人"},
-      "乐":{"m":"楽しい、音楽","p":"lè","e":"快乐 / 楽しい"},
+      "乐":{"m":"楽しい、音楽","p":"lè / yuè","e":"快乐 / 楽しい"},
       "冷":{"m":"冷たい","p":"lěng","e":"冷天 / 寒い日"},
       "里":{"m":"中、内側","p":"lǐ","e":"家里 / 家の中"},
       "六":{"m":"六、6","p":"liù","e":"六月 / 6月"},
@@ -641,7 +642,7 @@
       "三":{"m":"三、3","p":"sān","e":"三天 / 3日間"},
       "山":{"m":"山","p":"shān","e":"山水 / 山水"},
       "上":{"m":"上、上へ","p":"shàng","e":"上面 / 上"},
-      "少":{"m":"少ない、少","p":"shǎo","e":"少数 / 少数"},
+      "少":{"m":"少ない、若い","p":"shǎo / shào","e":"少数 / 少数"},
       "生":{"m":"生、生命","p":"shēng","e":"生命 / 生命"},
       "十":{"m":"十、10","p":"shí","e":"十月 / 10月"},
       "时":{"m":"時、時間","p":"shí","e":"时期 / 期間"},
@@ -657,7 +658,7 @@
       "外":{"m":"外、外部","p":"wài","e":"外面 / 外"},
       "万":{"m":"万、10000","p":"wàn","e":"一万 / 10000"},
       "王":{"m":"王、王様","p":"wáng","e":"国王 / 王様"},
-      "为":{"m":"為、〜と思う","p":"wéi","e":"认为 / 〜と思う"},
+      "为":{"m":"為、〜と思う、〜のために","p":"wéi / wèi","e":"认为 / 〜と思う"},
       "我":{"m":"私、我","p":"wǒ","e":"我们 / 私たち"},
       "五":{"m":"五、5","p":"wǔ","e":"五月 / 5月"},
       "西":{"m":"西","p":"xī","e":"西方 / 西方"},
@@ -687,8 +688,8 @@
       "再":{"m":"再び、また","p":"zài","e":"再见 / さようなら"},
       "早":{"m":"早い、早","p":"zǎo","e":"早上 / 朝"},
       "这":{"m":"これ、この","p":"zhè","e":"这个 / これ"},
-      "中":{"m":"中、中国","p":"zhōng","e":"中国 / 中国"},
-      "重":{"m":"重、重要な","p":"zhòng","e":"重要 / 重要"},
+      "中":{"m":"中、中国、当たる","p":"zhōng / zhòng","e":"中国 / 中国"},
+      "重":{"m":"重い、重要な、重ねる","p":"zhòng / chóng","e":"重要 / 重要"},
       "主":{"m":"主、主人","p":"zhǔ","e":"主要 / 主に"},
       "子":{"m":"子、子ども","p":"zǐ","e":"孩子 / 子ども"},
       "字":{"m":"字、文字","p":"zì","e":"汉字 / 漢字"},
@@ -751,7 +752,7 @@
       "选":{"m":"選、選ぶ","p":"xuǎn","e":"挑选 / 選ぶ"},
       "择":{"m":"択、選択","p":"zé","e":"选择 / 選択"},
       "认":{"m":"認、認める","p":"rèn","e":"确认 / 確認"},
-      "觉":{"m":"覚、感じる","p":"jué","e":"感觉 / 感じ"},
+      "觉":{"m":"覚える、感じる、眠る","p":"jué / jiào","e":"感觉 / 感じ"},
       "感":{"m":"感、感じる","p":"gǎn","e":"感觉 / 感じ"},
       "法":{"m":"法、法律","p":"fǎ","e":"法律 / 法律"},
       "式":{"m":"式、方式","p":"shì","e":"方式 / 方式"},
@@ -820,7 +821,7 @@
       "亡":{"m":"亡、死ぬ","p":"wáng","e":"死亡 / 死亡"},
       "丧":{"m":"失う、喪","p":"sàng","e":"丧失 / 喪失"},
       "获":{"m":"獲、得る","p":"huò","e":"收获 / 収穫"},
-      "得":{"m":"得、得る","p":"dé","e":"取得 / 取得"},
+      "得":{"m":"得る、〜できる、〜ねばならない","p":"dé / de / děi","e":"取得 / 取得"},
       "取":{"m":"取、取る","p":"qǔ","e":"取得 / 取得"},
       "收":{"m":"収、収穫","p":"shōu","e":"收获 / 収穫"},
       "影":{"m":"影、影響","p":"yǐng","e":"影响 / 影響"},
@@ -859,7 +860,7 @@
       "科":{"m":"科、科学","p":"kē","e":"科学 / 科学"},
       "研":{"m":"研、研究","p":"yán","e":"研究 / 研究"},
       "究":{"m":"究、研究","p":"jiū","e":"研究 / 研究"},
-      "发":{"m":"発、発展","p":"fā","e":"发展 / 発展"},
+      "发":{"m":"発する、発展、髪","p":"fā / fà","e":"发展 / 発展"},
       "展":{"m":"展、発展","p":"zhǎn","e":"发展 / 発展"},
       "进":{"m":"進、進歩","p":"jìn","e":"进步 / 進歩"},
       "改":{"m":"改、改善","p":"gǎi","e":"改善 / 改善"},
@@ -915,7 +916,7 @@
       "理":{"m":"理、管理","p":"lǐ","e":"管理 / 管理"},
       "操":{"m":"操、操作","p":"cāo","e":"操作 / 操作"},
       "执":{"m":"執、実行","p":"zhí","e":"执行 / 実行"},
-      "行":{"m":"行、実行","p":"xíng","e":"执行 / 実行"},
+      "行":{"m":"行く、実行、業種・列","p":"xíng / háng","e":"执行 / 実行"},
       "施":{"m":"施、実施","p":"shī","e":"实施 / 実施"},
       "采":{"m":"採、採用","p":"cǎi","e":"采用 / 採用"},
       "挑":{"m":"挑、選ぶ","p":"tiāo","e":"挑选 / 選ぶ"},
@@ -961,7 +962,7 @@
       "只":{"m":"ただ〜だけ","p":"zhǐ","e":"只要 / 〜さえすれば"},
       "如":{"m":"もし、〜のように","p":"rú","e":"如果 / もし"},
       "事":{"m":"こと、仕事、用事","p":"shì","e":"事情 / 事柄、用事"},
-      "还":{"m":"まだ、さらに、返す","p":"hái","e":"还有 / まだある"},
+      "还":{"m":"まだ、さらに、返す","p":"hái / huán","e":"还有 / まだある"},
       "样":{"m":"様子、種類","p":"yàng","e":"这样 / このように"},
       "美":{"m":"美しい、アメリカ","p":"měi","e":"美丽 / 美しい"},
       "无":{"m":"無い、無","p":"wú","e":"无法 / 〜できない"},
@@ -1008,7 +1009,7 @@
       "物":{"m":"物、物体","p":"wù","e":"动物 / 動物"},
       "打":{"m":"打つ、かける、する","p":"dǎ","e":"打电话 / 電話をかける"},
       "才":{"m":"やっと、才能","p":"cái","e":"刚才 / さっき"},
-      "便":{"m":"便利、安い（便宜）","p":"biàn","e":"方便 / 便利"},
+      "便":{"m":"便利、安い（便宜）","p":"biàn / pián","e":"方便 / 便利"},
       "宜":{"m":"適する、安い（便宜）","p":"yí","e":"便宜 / 安い"},
       "贵":{"m":"高い（値段）、尊い","p":"guì","e":"很贵 / とても高い"},
       "眼":{"m":"目、眼","p":"yǎn","e":"眼睛 / 目"},
@@ -1066,7 +1067,7 @@
       "飞":{"m":"飛ぶ","p":"fēi","e":"飞机 / 飛行機"},
       "船":{"m":"船","p":"chuán","e":"坐船 / 船に乗る"},
       "站":{"m":"立つ、駅","p":"zhàn","e":"车站 / 駅"},
-      "干":{"m":"乾く、清潔、する","p":"gān","e":"干净 / きれい"},
+      "干":{"m":"乾く、清潔、する","p":"gān / gàn","e":"干净 / きれい"},
       "净":{"m":"清い、きれい","p":"jìng","e":"干净 / きれい"},
       "流":{"m":"流れる、流行","p":"liú","e":"流行 / 流行する"},
       "合":{"m":"合う、合わせる","p":"hé","e":"合作 / 協力する"},
@@ -1869,8 +1870,13 @@
         if (v < min) min = v;
         if (v > max) max = v;
       }
+      // Uniform canvas (e.g. solid gray/black): skip Otsu so it does not turn
+      // into a solid black square.
+      if (max === min) {
+        return canvas.toDataURL('image/png');
+      }
       // Contrast stretch
-      const range = max - min || 1;
+      const range = max - min;
       for (let i = 0; i < w * h; i++) {
         gray[i] = Math.round((gray[i] - min) / range * 255);
       }
@@ -1947,22 +1953,52 @@
       return tmpCanvas.toDataURL('image/png');
     }
 
-    // ---- 辞書検索（オフライン） ----
+    // ---- 辞書検索（オフライン・繁体字→簡体字フォールバック対応） ----
+    const TRAD_TO_SIMP = (() => {
+      const pairs =
+        '愛爱國国學学龍龙體体車车馬马書书電电話话語语謝谢歡欢樂乐來来時时間间門门開开關关' +
+        '見见聽听說说讀读寫写買买賣卖錢钱紅红綠绿藍蓝魚鱼鳥鸟飯饭湯汤醫医藥药飛飞機机網网' +
+        '腦脑視视畫画點点頭头邊边遠远進进過过還还這这個个們们為为與与對对錯错無无萬万兩两' +
+        '幾几麼么嗎吗誰谁歲岁號号塊块氣气風风陰阴熱热乾干淨净貴贵舊旧長长輕轻難难幫帮認认' +
+        '識识記记試试驗验證证實实結结構构設设備备資资術术發发優优質质標标準准規规則则組组' +
+        '織织執执評评監监選选擇择決决確确運运動动場场區区東东華华師师數数滿满親亲聲声價价' +
+        '產产傳传終终論论約约連连條条張张兒儿樣样詞词銀银報报變变業业紙纸筆笔燈灯餓饿蘋苹' +
+        '鹽盐談谈極极隨随計计類类種种別别總总處处緊紧緩缓強强敗败達达節节驟骤階阶範范圍围' +
+        '繞绕鄰邻喪丧獲获響响裝装偽伪飾饰隱隐顯显給给讓让從从離离經经將将應应該该據据卻却' +
+        '編编輯辑譯译釋释覺觉問问題题當当隻只媽妈貓猫會会採采';
+      const map = Object.create(null);
+      const chars = Array.from(pairs);
+      for (let i = 0; i + 1 < chars.length; i += 2) {
+        if (KANJI_DICT[chars[i + 1]]) map[chars[i]] = chars[i + 1];
+      }
+      return map;
+    })();
+
     function lookupDictionary(kanji) {
-      const entry = KANJI_DICT[kanji];
-      if (!entry) {
+      const direct = KANJI_DICT[kanji];
+      if (direct) {
         return {
           kanji: kanji,
-          meaning: '（辞書に未登録）',
-          pinyin: '—',
-          example: '（内蔵辞書に未登録です。API連携モードを使うか別の文字を試してください）'
+          meaning: direct.m,
+          pinyin: direct.p,
+          example: direct.e
+        };
+      }
+      const simp = TRAD_TO_SIMP[kanji];
+      const mapped = simp ? KANJI_DICT[simp] : null;
+      if (mapped) {
+        return {
+          kanji: kanji,
+          meaning: `${mapped.m}（簡体字: ${simp}）`,
+          pinyin: mapped.p,
+          example: mapped.e
         };
       }
       return {
         kanji: kanji,
-        meaning: entry.m,
-        pinyin: entry.p,
-        example: entry.e
+        meaning: '（辞書に未登録）',
+        pinyin: '—',
+        example: '（内蔵辞書に未登録です。API連携モードを使うか別の文字を試してください）'
       };
     }
 
@@ -2889,10 +2925,12 @@
     playExampleBtn.addEventListener('click', () => playText(currentExampleText, playExampleBtn));
 
     // ---- 手動辞書検索・履歴・コピー ----
+    const CJK_CHAR_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u;
+
     function extractSingleKanji(raw) {
       const trimmed = String(raw || '').trim();
       if (!trimmed) return '';
-      const cjk = trimmed.match(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u);
+      const cjk = trimmed.match(CJK_CHAR_RE);
       return cjk ? cjk[0] : Array.from(trimmed)[0];
     }
 
@@ -2913,7 +2951,7 @@
 
     function recordHistory(result) {
       const ch = extractSingleKanji(result && result.kanji);
-      if (!ch || ch === '--') return;
+      if (!ch || ch === '--' || !CJK_CHAR_RE.test(ch)) return;
       const existingIdx = recentHistory.findIndex(item => item.kanji === ch);
       if (existingIdx !== -1) recentHistory.splice(existingIdx, 1);
       recentHistory.unshift({
@@ -2946,6 +2984,12 @@
         chip.addEventListener('click', () => {
           cancelAnalysis();
           manualKanjiInput.value = item.kanji;
+          // In API mode, re-query unregistered offline placeholders instead of
+          // replaying the stale "unregistered" cache entry.
+          if (useApiMode && item.meaning && item.meaning.includes('未登録')) {
+            lookupBtn.click();
+            return;
+          }
           displayResult(item, { addToHistory: false });
         });
         historyChips.appendChild(chip);
@@ -2953,8 +2997,8 @@
     }
 
     async function enrichMissingPinyin(kanji, token) {
-      if (!kanji || !/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u.test(kanji)) return;
       try {
+        if (!kanji || !CJK_CHAR_RE.test(kanji)) return;
         const ok = await ensurePinyinPro();
         if (!ok || token !== resultDisplayToken) return;
         const py = window.pinyinPro.pinyin(kanji, { toneType: 'symbol' }).trim();
@@ -2964,9 +3008,10 @@
         if (entry && (!entry.pinyin || entry.pinyin === '—' || entry.pinyin === '--')) {
           entry.pinyin = `${py}（自動推定）`;
         }
-        announceResultSummary();
       } catch (e) {
         console.warn('Pinyin auto-estimation unavailable:', e);
+      } finally {
+        if (token === resultDisplayToken) announceResultSummary();
       }
     }
 
@@ -2989,9 +3034,16 @@
       playExampleBtn.disabled = !currentExampleText;
       copyResultBtn.disabled = !currentKanjiText;
       if (addToHistory && currentKanjiText) recordHistory(result);
-      announceResultSummary();
-      if (currentKanjiText && (!result.pinyin || result.pinyin === '—' || result.pinyin === '--')) {
+      const needsPinyinAuto = Boolean(
+        currentKanjiText && CJK_CHAR_RE.test(currentKanjiText) &&
+        (!result.pinyin || result.pinyin === '—' || result.pinyin === '--')
+      );
+      if (needsPinyinAuto) {
+        // Announce once after pinyin estimation settles to avoid double live
+        // announcements on the first unregistered lookup.
         enrichMissingPinyin(currentKanjiText, displayToken);
+      } else {
+        announceResultSummary();
       }
     }
 

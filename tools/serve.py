@@ -14,6 +14,7 @@ import argparse
 import functools
 import http.server
 import os
+import threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -93,6 +94,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class BoundedThreadingHTTPServer(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+    _semaphore = threading.BoundedSemaphore(32)
+
+    def process_request_thread(self, request, client_address) -> None:
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._semaphore.release()
+
+    def process_request(self, request, client_address) -> None:
+        self._semaphore.acquire()
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._semaphore.release()
+            raise
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8123)
@@ -100,7 +120,7 @@ def main() -> None:
     args = parser.parse_args()
 
     handler = functools.partial(Handler, directory=ROOT)
-    with http.server.ThreadingHTTPServer((args.bind, args.port), handler) as httpd:
+    with BoundedThreadingHTTPServer((args.bind, args.port), handler) as httpd:
         print(f"Serving {ROOT} at http://{args.bind}:{args.port}/ (also /main.html)", flush=True)
         httpd.serve_forever()
 
